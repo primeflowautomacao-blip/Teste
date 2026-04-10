@@ -1,0 +1,1304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Olympia Eye & Laser Centre | Windhoek, Namibia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --bg: #080c10;
+    --bg2: #0d1318;
+    --surface: #111820;
+    --border: rgba(255,255,255,0.07);
+    --accent: #a8c4b8;
+    --accent2: #c8ddd5;
+    --text: #e8ede8;
+    --muted: #7a8a85;
+    --gold: #c8ad7a;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    overflow-x: hidden;
+    font-size: 16px;
+    line-height: 1.6;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 5vw;
+    height: 72px;
+    background: rgba(8,12,16,0.92);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.15rem;
+    font-weight: 400;
+    letter-spacing: 0.08em;
+    color: var(--text);
+    text-decoration: none;
+    line-height: 1.2;
+  }
+
+  .nav-logo span { display: block; font-size: 0.65rem; font-family: 'DM Sans', sans-serif; letter-spacing: 0.2em; color: var(--muted); font-weight: 300; text-transform: uppercase; }
+
+  .nav-links {
+    display: flex; gap: 2.5rem; list-style: none;
+  }
+
+  .nav-links a {
+    text-decoration: none;
+    font-size: 0.78rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-weight: 400;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--text); }
+
+  .nav-cta {
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 10px 22px;
+    border: 1px solid var(--accent);
+    color: var(--accent);
+    text-decoration: none;
+    font-weight: 400;
+    transition: background 0.2s, color 0.2s;
+  }
+
+  .nav-cta:hover { background: var(--accent); color: var(--bg); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding-top: 72px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 60% 80% at 70% 40%, rgba(168,196,184,0.05) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-left {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 8vw 5vw 8vw 8vw;
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero-tag {
+    font-size: 0.7rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 2rem;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .hero-tag::before {
+    content: '';
+    display: block;
+    width: 32px;
+    height: 1px;
+    background: var(--accent);
+  }
+
+  h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3rem, 5.5vw, 5.5rem);
+    font-weight: 300;
+    line-height: 1.05;
+    color: var(--text);
+    margin-bottom: 2rem;
+    letter-spacing: -0.01em;
+  }
+
+  h1 em { font-style: italic; color: var(--accent2); }
+
+  .hero-desc {
+    font-size: 1rem;
+    color: var(--muted);
+    max-width: 42ch;
+    line-height: 1.75;
+    margin-bottom: 3rem;
+    font-weight: 300;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 1.25rem;
+    align-items: center;
+  }
+
+  .btn-primary {
+    background: var(--accent);
+    color: var(--bg);
+    padding: 14px 32px;
+    font-size: 0.78rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    text-decoration: none;
+    font-weight: 500;
+    transition: background 0.2s, transform 0.2s;
+  }
+
+  .btn-primary:hover { background: var(--accent2); transform: translateY(-1px); }
+
+  .btn-ghost {
+    color: var(--muted);
+    font-size: 0.78rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    text-decoration: none;
+    font-weight: 400;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: color 0.2s;
+  }
+
+  .btn-ghost:hover { color: var(--text); }
+
+  .btn-ghost svg { width: 18px; height: 18px; stroke: currentColor; }
+
+  .hero-right {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-right img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    filter: brightness(0.55) contrast(1.1);
+  }
+
+  .hero-right::after {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 200px;
+    background: linear-gradient(to right, var(--bg), transparent);
+    z-index: 1;
+  }
+
+  .hero-stats {
+    position: absolute;
+    bottom: 3rem;
+    right: 3rem;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    text-align: right;
+  }
+
+  .stat-item {}
+
+  .stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.25rem;
+    font-weight: 300;
+    color: var(--text);
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-size: 0.68rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-top: 4px;
+  }
+
+  /* TRUST BAR */
+  .trust-bar {
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 1.5rem 8vw;
+    display: flex;
+    align-items: center;
+    gap: 4rem;
+    overflow: hidden;
+    background: var(--bg2);
+  }
+
+  .trust-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .trust-item svg { width: 16px; height: 16px; stroke: var(--accent); fill: none; flex-shrink: 0; }
+
+  .trust-item span {
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  /* SECTION */
+  section { padding: 7rem 8vw; }
+
+  .section-label {
+    font-size: 0.68rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1.25rem;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .section-label::before {
+    content: '';
+    width: 24px;
+    height: 1px;
+    background: var(--accent);
+  }
+
+  h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 3.5vw, 3.5rem);
+    font-weight: 300;
+    line-height: 1.1;
+    color: var(--text);
+    margin-bottom: 1.5rem;
+  }
+
+  h2 em { font-style: italic; color: var(--accent2); }
+
+  .section-intro {
+    font-size: 1rem;
+    color: var(--muted);
+    max-width: 52ch;
+    line-height: 1.75;
+    font-weight: 300;
+  }
+
+  /* SERVICES */
+  #services { background: var(--bg2); }
+
+  .services-header {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: end;
+    margin-bottom: 4rem;
+  }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+  }
+
+  .service-card {
+    background: var(--bg2);
+    padding: 2.5rem;
+    transition: background 0.25s;
+    cursor: default;
+  }
+
+  .service-card:hover { background: var(--surface); }
+
+  .service-icon {
+    width: 40px;
+    height: 40px;
+    margin-bottom: 1.5rem;
+    stroke: var(--accent);
+    fill: none;
+  }
+
+  .service-card h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.35rem;
+    font-weight: 400;
+    color: var(--text);
+    margin-bottom: 0.75rem;
+  }
+
+  .service-card p {
+    font-size: 0.88rem;
+    color: var(--muted);
+    line-height: 1.7;
+    font-weight: 300;
+  }
+
+  /* SPECIALISTS */
+  #specialists {}
+
+  .specialists-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    margin-top: 4rem;
+  }
+
+  .specialist-card {
+    background: var(--bg);
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    min-height: 320px;
+  }
+
+  .specialist-img {
+    overflow: hidden;
+  }
+
+  .specialist-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    filter: brightness(0.75) grayscale(0.3);
+    transition: filter 0.4s;
+  }
+
+  .specialist-card:hover .specialist-img img { filter: brightness(0.85) grayscale(0); }
+
+  .specialist-info {
+    padding: 2.5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .specialist-qual {
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.75rem;
+  }
+
+  .specialist-info h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.75rem;
+    font-weight: 400;
+    color: var(--text);
+    margin-bottom: 1rem;
+  }
+
+  .specialist-info p {
+    font-size: 0.88rem;
+    color: var(--muted);
+    line-height: 1.75;
+    font-weight: 300;
+    margin-bottom: 1.25rem;
+  }
+
+  .specialist-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .tag {
+    font-size: 0.68rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 5px 12px;
+    border: 1px solid var(--border);
+    color: var(--muted);
+  }
+
+  /* ABOUT */
+  #about {
+    background: var(--bg2);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+    align-items: center;
+    padding: 7rem 8vw;
+  }
+
+  .about-img {
+    position: relative;
+    height: 520px;
+  }
+
+  .about-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: brightness(0.7) contrast(1.05);
+  }
+
+  .about-img::before {
+    content: '';
+    position: absolute;
+    top: -16px; left: -16px;
+    right: 32px; bottom: 32px;
+    border: 1px solid var(--border);
+    z-index: -1;
+  }
+
+  .about-badge {
+    position: absolute;
+    bottom: -1.5rem;
+    right: -1.5rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 1.75rem;
+    z-index: 2;
+  }
+
+  .about-badge .num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.5rem;
+    font-weight: 300;
+    color: var(--accent2);
+    line-height: 1;
+  }
+
+  .about-badge .lbl {
+    font-size: 0.68rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-top: 4px;
+  }
+
+  .about-list {
+    margin-top: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+  }
+
+  .about-list li {
+    list-style: none;
+    font-size: 0.9rem;
+    color: var(--muted);
+    font-weight: 300;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    line-height: 1.5;
+  }
+
+  .about-list li::before {
+    content: '';
+    width: 16px;
+    height: 1px;
+    background: var(--accent);
+    margin-top: 0.6em;
+    flex-shrink: 0;
+  }
+
+  /* CONTACT */
+  #contact { background: var(--bg); }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    margin-top: 4rem;
+  }
+
+  .contact-block {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+  }
+
+  .contact-item {}
+
+  .contact-item .ci-label {
+    font-size: 0.68rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.5rem;
+  }
+
+  .contact-item .ci-value {
+    font-size: 1rem;
+    color: var(--text);
+    font-weight: 300;
+    text-decoration: none;
+  }
+
+  .contact-item .ci-sub {
+    font-size: 0.82rem;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+
+  .hours-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.5rem 2rem;
+    margin-top: 0.75rem;
+  }
+
+  .hours-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.85rem;
+    color: var(--muted);
+    font-weight: 300;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 0.4rem;
+  }
+
+  .contact-form { display: flex; flex-direction: column; gap: 1rem; }
+
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+  .form-group { display: flex; flex-direction: column; gap: 0.4rem; }
+
+  .form-group label {
+    font-size: 0.68rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 12px 14px;
+    font-size: 0.9rem;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    outline: none;
+    transition: border-color 0.2s;
+    resize: none;
+  }
+
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus {
+    border-color: var(--accent);
+  }
+
+  .form-group select option { background: var(--surface); }
+
+  .form-submit {
+    background: var(--accent);
+    color: var(--bg);
+    border: none;
+    padding: 14px 32px;
+    font-size: 0.78rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.15s;
+    align-self: flex-start;
+  }
+
+  .form-submit:hover { background: var(--accent2); transform: translateY(-1px); }
+
+  /* FOOTER */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 2.5rem 8vw;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--bg2);
+  }
+
+  .footer-left {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.95rem;
+    color: var(--muted);
+  }
+
+  .footer-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+
+  .footer-links a {
+    font-size: 0.72rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .footer-links a:hover { color: var(--text); }
+
+  .footer-right {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+  }
+
+  .social-link {
+    width: 36px;
+    height: 36px;
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    transition: border-color 0.2s, background 0.2s;
+  }
+
+  .social-link:hover { border-color: var(--accent); background: rgba(168,196,184,0.08); }
+
+  .social-link svg { width: 14px; height: 14px; stroke: var(--muted); fill: none; }
+
+  /* AI WIDGET */
+  #ai-widget {
+    position: fixed;
+    bottom: 28px;
+    right: 28px;
+    z-index: 9999;
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  #ai-toggle {
+    width: 52px;
+    height: 52px;
+    background: var(--accent);
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s, transform 0.2s;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.5);
+    margin-left: auto;
+  }
+
+  #ai-toggle:hover { background: var(--accent2); transform: scale(1.05); }
+
+  #ai-toggle svg { width: 22px; height: 22px; stroke: var(--bg); fill: none; }
+
+  #ai-panel {
+    display: none;
+    flex-direction: column;
+    width: 360px;
+    height: 520px;
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    box-shadow: 0 24px 64px rgba(0,0,0,0.7);
+    margin-bottom: 12px;
+    overflow: hidden;
+  }
+
+  #ai-panel.open { display: flex; }
+
+  .chat-header {
+    padding: 1rem 1.25rem;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--surface);
+    flex-shrink: 0;
+  }
+
+  .chat-header-info {}
+
+  .chat-header-title {
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: var(--text);
+    letter-spacing: 0.05em;
+  }
+
+  .chat-header-sub {
+    font-size: 0.68rem;
+    color: var(--accent);
+    margin-top: 2px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .chat-header-sub::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+    display: inline-block;
+  }
+
+  .chat-close {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 4px;
+  }
+
+  .chat-close svg { width: 16px; height: 16px; stroke: var(--muted); fill: none; }
+
+  .chat-messages {
+    flex: 1;
+    overflow-y: auto;
+    padding: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+    scrollbar-width: thin;
+    scrollbar-color: var(--border) transparent;
+  }
+
+  .chat-messages::-webkit-scrollbar { width: 4px; }
+  .chat-messages::-webkit-scrollbar-track { background: transparent; }
+  .chat-messages::-webkit-scrollbar-thumb { background: var(--border); }
+
+  .msg {
+    max-width: 85%;
+    padding: 10px 14px;
+    font-size: 0.84rem;
+    line-height: 1.6;
+    font-weight: 300;
+  }
+
+  .msg.bot {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text);
+    align-self: flex-start;
+    border-radius: 0 8px 8px 8px;
+  }
+
+  .msg.user {
+    background: var(--accent);
+    color: var(--bg);
+    align-self: flex-end;
+    font-weight: 400;
+    border-radius: 8px 8px 0 8px;
+  }
+
+  .msg.typing {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    align-self: flex-start;
+    color: var(--muted);
+    font-style: italic;
+    border-radius: 0 8px 8px 8px;
+  }
+
+  .chat-input-area {
+    border-top: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 0;
+    background: var(--surface);
+    flex-shrink: 0;
+  }
+
+  #chat-input {
+    flex: 1;
+    background: none;
+    border: none;
+    outline: none;
+    padding: 14px 16px;
+    font-size: 0.84rem;
+    font-family: 'DM Sans', sans-serif;
+    color: var(--text);
+    font-weight: 300;
+  }
+
+  #chat-input::placeholder { color: var(--muted); }
+
+  #chat-send {
+    background: var(--accent);
+    border: none;
+    width: 48px;
+    height: 48px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s;
+    flex-shrink: 0;
+  }
+
+  #chat-send:hover { background: var(--accent2); }
+  #chat-send svg { width: 16px; height: 16px; stroke: var(--bg); fill: none; }
+
+  /* ANIMATIONS */
+  .fade-up {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.65s ease, transform 0.65s ease;
+  }
+
+  .fade-up.visible { opacity: 1; transform: none; }
+
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; }
+    .hero-right { height: 45vw; }
+    .services-grid { grid-template-columns: 1fr 1fr; }
+    .specialists-grid { grid-template-columns: 1fr; }
+    .specialist-card { grid-template-columns: 160px 1fr; }
+    #about { grid-template-columns: 1fr; padding: 5rem 6vw; }
+    .about-img { height: 340px; }
+    .contact-grid { grid-template-columns: 1fr; }
+    .services-header { grid-template-columns: 1fr; gap: 1.5rem; }
+    .nav-links { display: none; }
+    .form-row { grid-template-columns: 1fr; }
+    footer { flex-direction: column; gap: 1.5rem; text-align: center; }
+    #ai-panel { width: calc(100vw - 2rem); right: 0; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">
+    Olympia Eye &amp; Laser Centre
+    <span>Windhoek, Namibia</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#specialists">Specialists</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Book Appointment</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-tag">Namibia's Leading Ophthalmology Centre</div>
+    <h1>Precision<br/>vision care<br/><em>for life</em></h1>
+    <p class="hero-desc">World-class ophthalmological services in Windhoek — from diagnosis to surgery — delivered by specialists trained across four continents.</p>
+    <div class="hero-actions">
+      <a href="#contact" class="btn-primary">Request Appointment</a>
+      <a href="#services" class="btn-ghost">
+        <svg viewBox="0 0 24 24" stroke-width="1.5" fill="none"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+        Our Services
+      </a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <img src="https://static.wixstatic.com/media/4569a9_c451451df02b4d6b838ef32f7dc4728a~mv2.jpg" alt="Surgical theatre at Olympia Eye and Laser Centre"/>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <div class="stat-num">1995</div>
+        <div class="stat-label">Established</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">30+</div>
+        <div class="stat-label">Years of care</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">1st</div>
+        <div class="stat-label">Laser surgery in Namibia</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST BAR -->
+<div class="trust-bar">
+  <div class="trust-item">
+    <svg viewBox="0 0 24 24" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+    <span>Member — OSSA, ASCRS, ESCRS</span>
+  </div>
+  <div class="trust-item">
+    <svg viewBox="0 0 24 24" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+    <span>First in Africa — Schwind Amaris Technology</span>
+  </div>
+  <div class="trust-item">
+    <svg viewBox="0 0 24 24" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+    <span>Part of the Emoneko Group</span>
+  </div>
+  <div class="trust-item">
+    <svg viewBox="0 0 24 24" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+    <span>General Anaesthetic Facility On-Site</span>
+  </div>
+  <div class="trust-item">
+    <svg viewBox="0 0 24 24" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+    <span>Emergency Line Available</span>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="services-header fade-up">
+    <div>
+      <div class="section-label">Clinical Services</div>
+      <h2>From diagnosis<br/>to <em>treatment</em></h2>
+    </div>
+    <p class="section-intro">Our mission is for every patient to see their world as clearly and comfortably as possible. We deliver the full spectrum of ophthalmological care under one roof.</p>
+  </div>
+  <div class="services-grid">
+    <div class="service-card fade-up">
+      <svg class="service-icon" viewBox="0 0 24 24" stroke-width="1.25"><circle cx="12" cy="12" r="3"/><path stroke-linecap="round" stroke-linejoin="round" d="M2.05 12C3.1 7.94 7.18 5 12 5s8.9 2.94 9.95 7c-1.05 4.06-5.13 7-9.95 7S3.1 16.06 2.05 12z"/></svg>
+      <h3>Eye Surgery</h3>
+      <p>Cataract surgery, pterygium removal, glaucoma surgery, corneal transplantation, oculoplastics, and refractive correction — performed in fully equipped theatre with general anaesthetic.</p>
+    </div>
+    <div class="service-card fade-up">
+      <svg class="service-icon" viewBox="0 0 24 24" stroke-width="1.25"><path stroke-linecap="round" stroke-linejoin="round" d="M9.75 3.104v5.714a2.25 2.25 0 01-.659 1.591L5 14.5M9.75 3.104c-.251.023-.501.05-.75.082m.75-.082a24.301 24.301 0 014.5 0m0 0v5.714c0 .597.237 1.17.659 1.591L19.8 15m-6.75-12.814c.251.023.501.05.75.082M19.8 15l-1.57.393A9.065 9.065 0 0112 15a9.065 9.065 0 01-6.23-.607L5 14.5m14.8.5l.38 1.9A4 4 0 0118 20.6M5 14.5l-.38 1.9A4 4 0 006 20.6"/></svg>
+      <h3>Refractive Laser</h3>
+      <p>Trans-PRK Excimer laser surgery to permanently reshape the cornea and reduce or eliminate dependence on spectacles — Namibia's first and most experienced centre for this procedure.</p>
+    </div>
+    <div class="service-card fade-up">
+      <svg class="service-icon" viewBox="0 0 24 24" stroke-width="1.25"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m9-.75a9 9 0 11-18 0 9 9 0 0118 0zm-9 3.75h.008v.008H12v-.008z"/></svg>
+      <h3>Dry Eye Treatment</h3>
+      <p>Early detection and a range of treatment options to minimise the long-term impact of dry eye disease — one of the most common and underdiagnosed conditions in ophthalmology.</p>
+    </div>
+    <div class="service-card fade-up">
+      <svg class="service-icon" viewBox="0 0 24 24" stroke-width="1.25"><path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z"/></svg>
+      <h3>Diabetes Screening</h3>
+      <p>Diabetic retinopathy screening via OXIA DM — protecting patients from irreversible vision loss through structured monitoring and early intervention.</p>
+    </div>
+    <div class="service-card fade-up">
+      <svg class="service-icon" viewBox="0 0 24 24" stroke-width="1.25"><path stroke-linecap="round" stroke-linejoin="round" d="M6.75 7.5l3 2.25-3 2.25m4.5 0h3m-9 8.25h13.5A2.25 2.25 0 0021 18V6a2.25 2.25 0 00-2.25-2.25H5.25A2.25 2.25 0 003 6v12a2.25 2.25 0 002.25 2.25z"/></svg>
+      <h3>Specialised Contact Lenses</h3>
+      <p>Medically necessary contact lenses for keratoconus, corneal transplantation, corneal scarring and other conditions where standard correction is insufficient.</p>
+    </div>
+    <div class="service-card fade-up">
+      <svg class="service-icon" viewBox="0 0 24 24" stroke-width="1.25"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z"/></svg>
+      <h3>RevitalVision Training</h3>
+      <p>Cutting-edge neuro-visual training to improve functional vision — clinically validated and available exclusively through certified centres such as ours.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SPECIALISTS -->
+<section id="specialists">
+  <div class="fade-up">
+    <div class="section-label">Our Team</div>
+    <h2>The specialists<br/>behind your <em>care</em></h2>
+  </div>
+  <div class="specialists-grid">
+    <div class="specialist-card fade-up">
+      <div class="specialist-img">
+        <img src="https://static.wixstatic.com/media/4569a9_c451451df02b4d6b838ef32f7dc4728a~mv2.jpg" alt="Dr. Jonathan Joffe"/>
+      </div>
+      <div class="specialist-info">
+        <div class="specialist-qual">MBChB 1979 | FCS Ophth (SA) 1990</div>
+        <h3>Dr. Jonathan Joffe</h3>
+        <p>Founder and visionary behind Olympia Eye &amp; Laser Centre. Qualified in 1990, Dr. Joffe performed Namibia's first Excimer laser procedure in 2000 and has dedicated three decades to advancing ophthalmological care across the region.</p>
+        <div class="specialist-tags">
+          <span class="tag">Cataract Surgery</span>
+          <span class="tag">Refractive Surgery</span>
+          <span class="tag">Corneal Transplants</span>
+          <span class="tag">Glaucoma</span>
+        </div>
+      </div>
+    </div>
+    <div class="specialist-card fade-up">
+      <div class="specialist-img">
+        <img src="https://static.wixstatic.com/media/4569a9_fdd3b0f8b237446e8366ab591a7ddbb5~mv2.jpg" alt="Dr. Talitha Maritz"/>
+      </div>
+      <div class="specialist-info">
+        <div class="specialist-qual">Ophthalmologist — Qualified 1995</div>
+        <h3>Dr. Talitha Maritz</h3>
+        <p>With 25 years in private practice, Dr. Maritz brings deep expertise across general ophthalmology. She trained at RK Khan Hospital and the Pretoria Eye Institute before joining Olympia in 2005 and is a member of SASOPS.</p>
+        <div class="specialist-tags">
+          <span class="tag">Oculoplastics</span>
+          <span class="tag">Cataract Surgery</span>
+          <span class="tag">Paediatric Ophthalmology</span>
+          <span class="tag">Retinal Disease</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<div id="about">
+  <div class="about-img fade-up">
+    <img src="https://static.wixstatic.com/media/4569a9_fdd3b0f8b237446e8366ab591a7ddbb5~mv2.jpg" alt="Olympia Eye and Laser Centre facility"/>
+    <div class="about-badge">
+      <div class="num">1st</div>
+      <div class="lbl">In Africa — select equipment</div>
+    </div>
+  </div>
+  <div class="fade-up">
+    <div class="section-label">About the Centre</div>
+    <h2>Built on three<br/>decades of <em>expertise</em></h2>
+    <p class="section-intro" style="margin-bottom: 2rem;">Olympia Eye &amp; Laser Centre operates as part of the Emoneko Group — a Namibian health company committed to improving lives through superior care and world-class technology.</p>
+    <ul class="about-list">
+      <li>Fully equipped surgical theatres with general anaesthetic facility</li>
+      <li>Diagnostic and therapeutic equipment, including technology first in Africa</li>
+      <li>Comprehensive consulting rooms and optometry services</li>
+      <li>Located in Olympia, Windhoek — accessible from national and international connections</li>
+      <li>Emergency line operational beyond standard practice hours</li>
+      <li>Active members of OSSA, SASCRS, AAO, ASCRS, and ESCRS</li>
+    </ul>
+  </div>
+</div>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="fade-up">
+    <div class="section-label">Get in Touch</div>
+    <h2>Request an<br/><em>appointment</em></h2>
+  </div>
+  <div class="contact-grid">
+    <div class="contact-block fade-up">
+      <div class="contact-item">
+        <div class="ci-label">Phone</div>
+        <a href="tel:+264819556600" class="ci-value">081 955 6600</a>
+      </div>
+      <div class="contact-item">
+        <div class="ci-label">Email</div>
+        <a href="mailto:bookings@eyedoc.com.na" class="ci-value">bookings@eyedoc.com.na</a>
+      </div>
+      <div class="contact-item">
+        <div class="ci-label">Emergency</div>
+        <a href="tel:+264812431435" class="ci-value">+264 81 243 1435</a>
+        <div class="ci-sub">Also: +264 85 555 6444</div>
+      </div>
+      <div class="contact-item">
+        <div class="ci-label">Address</div>
+        <div class="ci-value">17 David Carstens Street</div>
+        <div class="ci-sub">Olympia, Windhoek, Namibia</div>
+      </div>
+      <div class="contact-item">
+        <div class="ci-label">Practice Hours</div>
+        <div class="hours-grid">
+          <div class="hours-row"><span>Monday – Friday</span><span>07:45 – 16:45</span></div>
+          <div class="hours-row"><span>Saturday – Sunday</span><span>Closed</span></div>
+        </div>
+        <div class="ci-sub" style="margin-top:0.75rem;">You will be contacted within 2 working days of placing a request.</div>
+      </div>
+    </div>
+    <div class="contact-form fade-up">
+      <div class="form-row">
+        <div class="form-group">
+          <label>First Name</label>
+          <input type="text" placeholder="Your first name"/>
+        </div>
+        <div class="form-group">
+          <label>Last Name</label>
+          <input type="text" placeholder="Your last name"/>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Email Address</label>
+        <input type="email" placeholder="your@email.com"/>
+      </div>
+      <div class="form-group">
+        <label>Phone Number</label>
+        <input type="tel" placeholder="+264 ..."/>
+      </div>
+      <div class="form-group">
+        <label>Service Required</label>
+        <select>
+          <option value="">Select a service</option>
+          <option>Comprehensive Eye Examination</option>
+          <option>Refractive Laser Surgery</option>
+          <option>Cataract Surgery</option>
+          <option>Dry Eye Treatment</option>
+          <option>Diabetes Screening</option>
+          <option>Specialised Contact Lenses</option>
+          <option>RevitalVision Training</option>
+          <option>Other / Not Sure</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Additional Notes</label>
+        <textarea rows="3" placeholder="Describe your concern or any relevant history..."></textarea>
+      </div>
+      <button class="form-submit" onclick="handleFormSubmit(event)">Submit Request</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-left">Olympia Eye &amp; Laser Centre &mdash; Windhoek</div>
+  <ul class="footer-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#specialists">Specialists</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="footer-right">
+    <a href="https://www.linkedin.com/company/eyedoc" target="_blank" class="social-link" aria-label="LinkedIn">
+      <svg viewBox="0 0 24 24" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
+    </a>
+    <a href="https://www.facebook.com/eyedocnamibia" target="_blank" class="social-link" aria-label="Facebook">
+      <svg viewBox="0 0 24 24" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+    </a>
+    <a href="https://www.instagram.com/olympiaeyelaser/" target="_blank" class="social-link" aria-label="Instagram">
+      <svg viewBox="0 0 24 24" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path stroke-linecap="round" stroke-linejoin="round" d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+    </a>
+  </div>
+</footer>
+
+<!-- AI WIDGET -->
+<div id="ai-widget">
+  <div id="ai-panel">
+    <div class="chat-header">
+      <div class="chat-header-info">
+        <div class="chat-header-title">Olympia Eye Assistant</div>
+        <div class="chat-header-sub">Available now</div>
+      </div>
+      <button class="chat-close" onclick="toggleChat()" aria-label="Close">
+        <svg viewBox="0 0 24 24" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div class="chat-messages" id="chat-messages">
+      <div class="msg bot">Hello. I'm the Olympia Eye &amp; Laser Centre assistant. I can answer questions about our services, specialists, and how to book an appointment. How can I help you?</div>
+    </div>
+    <div class="chat-input-area">
+      <input id="chat-input" type="text" placeholder="Ask about our services..." onkeydown="if(event.key==='Enter') sendMessage()"/>
+      <button id="chat-send" onclick="sendMessage()" aria-label="Send">
+        <svg viewBox="0 0 24 24" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M6 12L3.269 3.126A59.768 59.768 0 0121.485 12 59.77 59.77 0 013.27 20.876L5.999 12zm0 0h7.5"/></svg>
+      </button>
+    </div>
+  </div>
+  <button id="ai-toggle" onclick="toggleChat()" aria-label="Open chat">
+    <svg viewBox="0 0 24 24" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M8.625 12a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0H8.25m4.125 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0H12m4.125 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0h-.375M21 12c0 4.556-4.03 8.25-9 8.25a9.764 9.764 0 01-2.555-.337A5.972 5.972 0 015.41 20.97a5.969 5.969 0 01-.474-.065 4.48 4.48 0 00.978-2.025c.09-.457-.133-.901-.467-1.226C3.93 16.178 3 14.189 3 12c0-4.556 4.03-8.25 9-8.25s9 3.694 9 8.25z"/></svg>
+  </button>
+</div>
+
+<script>
+  // --- CHAT ---
+  const SYSTEM = `You are the virtual assistant of Olympia Eye & Laser Centre, a premier ophthalmology clinic in Windhoek, Namibia.
+
+Key information:
+- Location: 17 David Carstens Street, Olympia, Windhoek, Namibia
+- Phone: 081 955 6600
+- Email: bookings@eyedoc.com.na
+- Emergency: +264 81 243 1435 or +264 85 555 6444
+- Hours: Monday to Friday, 07:45 to 16:45. Closed weekends.
+- Part of the Emoneko Group (established 2018)
+
+Specialists:
+- Dr. Jonathan Joffe: Founder. Qualified 1990. Specialises in cataract surgery, refractive surgery (trans-PRK), corneal transplants (DALK, DMEK), glaucoma surgery, phakic IOLs, ICRS. Performed Namibia's first Excimer laser procedure in 2000.
+- Dr. Talitha Maritz: Qualified 1995. Specialises in cataract surgery, oculoplastics, glaucoma management, retinal diseases, paediatric ophthalmology. Member of SASOPS.
+
+Services:
+- Eye surgery: cataract, refractive (trans-PRK), corneal transplant, glaucoma, oculoplastics, pterygium removal
+- Dry Eye diagnosis and treatment
+- Specialised contact lenses (scleral, for keratoconus, corneal scarring, etc.)
+- Diabetic eye screening via OXIA DM
+- RevitalVision neuro-visual training
+- Comprehensive eye exams
+
+Appointment booking:
+- Patients can email bookings@eyedoc.com.na or call 081 955 6600
+- They will be contacted within 2 working days
+- For refractive surgery candidates: stop contact lenses 2 weeks before exam, bring previous prescriptions
+
+Be professional, warm, and concise. Respond only in English. Never invent medical advice. If a patient describes an urgent eye problem, direct them to the emergency line immediately.`;
+
+  let history = [];
+  let chatOpen = false;
+
+  function toggleChat() {
+    chatOpen = !chatOpen;
+    document.getElementById('ai-panel').classList.toggle('open', chatOpen);
+  }
+
+  async function sendMessage() {
+    const input = document.getElementById('chat-input');
+    const text = input.value.trim();
+    if (!text) return;
+
+    appendMsg(text, 'user');
+    input.value = '';
+
+    history.push({ role: 'user', content: text });
+
+    const typing = appendMsg('Typing...', 'typing');
+
+    try {
+      const res = await fetch('https://primeflow-chat-server.onrender.com/chat', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ messages: history, system: SYSTEM })
+      });
+      const data = await res.json();
+      typing.remove();
+      const reply = data.reply || data.error?.message || 'Sorry, I could not process your request.';
+      history.push({ role: 'assistant', content: reply });
+      appendMsg(reply, 'bot');
+    } catch (e) {
+      typing.remove();
+      appendMsg('Connection error. Please call us directly on 081 955 6600.', 'bot');
+    }
+  }
+
+  function appendMsg(text, type) {
+    const box = document.getElementById('chat-messages');
+    const el = document.createElement('div');
+    el.className = `msg ${type}`;
+    el.textContent = text;
+    box.appendChild(el);
+    box.scrollTop = box.scrollHeight;
+    return el;
+  }
+
+  // --- FORM ---
+  function handleFormSubmit(e) {
+    e.preventDefault();
+    const btn = e.target;
+    btn.textContent = 'Request Sent';
+    btn.style.background = '#6a9e8a';
+    btn.disabled = true;
+    setTimeout(() => {
+      btn.textContent = 'Submit Request';
+      btn.style.background = '';
+      btn.disabled = false;
+    }, 3000);
+  }
+
+  // --- SCROLL ANIMATIONS ---
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.08 });
+
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
